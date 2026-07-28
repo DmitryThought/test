@@ -1,0 +1,17 @@
+name: CI Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check index exists
+        run: test -f index.html
+      - name: Check not empty
+        run: test -s index.html
